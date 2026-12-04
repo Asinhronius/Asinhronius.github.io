@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рацион — экономное меню на неделю</title>
+<style>
+  :root{
+    --bg:#f7f1e6;
+    --card:#fffdf9;
+    --ink:#2f2923;
+    --muted:#6a6156;
+    --line:#e3d7c4;
+    --accent:#a94d26;
+    --accent-2:#cf7341;
+    --accent-soft:#fae9dc;
+    --green:#3f6b4a;
+    --green-soft:#e7f0e5;
+    --honey:#a97820;
+    --gold-soft:#f8efd9;
+    --berry:#934b67;
+    --berry-soft:#f5e8ee;
+    --shadow:0 10px 30px rgba(84,56,30,.08);
+    --radius:18px;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 420px at 8% -8%,#fff9ec 0%,transparent 62%),
+      radial-gradient(760px 380px at 96% 4%,#f4e4ce 0%,transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 18px 60px}
+
+  /* Шапка */
+  header.top{
+    position:relative;display:flex;align-items:center;gap:16px;
+    padding:22px 24px;margin-bottom:24px;border-radius:24px;
+    border:1px solid #e8d8be;
+    background:linear-gradient(120deg,#fffaf0 0%,#fff6e6 48%,#f6e6d0 100%);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  header.top::after{
+    content:"";position:absolute;right:-46px;top:-70px;width:220px;height:220px;
+    border-radius:50%;border:1px dashed rgba(169,77,38,.28);
+    box-shadow:0 0 0 24px rgba(255,255,255,.34),0 0 0 48px rgba(255,255,255,.2);
+    pointer-events:none;
+  }
+  .logo{
+    width:54px;height:54px;flex:none;border-radius:17px;display:grid;place-items:center;
+    font-size:27px;background:#fff;border:1px solid #ead9bf;
+    box-shadow:0 6px 16px rgba(84,56,30,.12);position:relative;z-index:1;
+  }
+  .top-text{position:relative;z-index:1}
+  .eyebrow{
+    font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:4px;
+  }
+  h1,h2,h3{font-family:var(--serif);text-wrap:balance}
+  h1{font-size:29px;line-height:1.15;margin:0;letter-spacing:-.6px}
+  .tagline{color:var(--muted);font-size:13px;margin-top:5px;max-width:62ch}
+
+  /* Карточки */
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+  }
+  .card::before{
+    content:"";position:absolute;left:28px;right:28px;top:0;height:3px;
+    border-radius:0 0 4px 4px;
+    background:linear-gradient(90deg,var(--accent),var(--honey) 52%,var(--green));
+    opacity:.8;pointer-events:none;
+  }
+  .kicker{
+    margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  h2{font-size:23px;margin:0 0 6px;letter-spacing:-.3px}
+  .hint{
+    color:var(--muted);font-size:13.5px;margin:0 0 20px;max-width:74ch;
+    padding:10px 14px;border-radius:12px;background:#fff9ef;
+    border:1px solid #f0e2cc;border-left:3px solid var(--honey);
+  }
+  .group{margin-bottom:22px}
+  .label{font-weight:700;font-size:13.5px;margin-bottom:10px;display:block}
+  .help{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+
+  /* Шаги */
+  .steps{display:flex;gap:10px;margin-bottom:24px}
+  .step{flex:1;min-width:0}
+  .steps span{display:block;height:6px;border-radius:99px;background:var(--line);transition:background .25s ease}
+  .steps span.on{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .step small{
+    display:block;margin-top:7px;font-size:11px;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .steps span.on+small{color:var(--accent);font-weight:700}
+
+  /* Чипы */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:#fffaf3;border-radius:99px;
+    padding:9px 15px;font-size:13.5px;font-weight:500;
+    transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+  .chip:active{transform:translateY(0)}
+  .chip.on{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:0 4px 12px rgba(169,77,38,.24);
+  }
+  .chip.on::before{content:"✓";margin-right:6px;font-weight:800}
+  .chip.on:hover{background:#953f1f;color:#fff;border-color:#953f1f}
+  .chip.small{padding:7px 12px;font-size:12.5px}
+
+  /* Поля */
+  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .field{flex:1 1 200px;min-width:0}
+  .people-field{flex:0 0 190px}
+  .field input[type=number]{
+    width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    background:#fffdf8;font-size:16px;font-variant-numeric:tabular-nums;
+    transition:border-color .16s ease,box-shadow .16s ease;
+  }
+  .field input[type=number]:hover{border-color:#cdbda4}
+  .field input[type=number]:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);
+  }
+  .chips-tight{margin-top:9px}
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper button{
+    width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+    background:#fffdf8;font-size:21px;line-height:1;font-weight:600;
+    transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+  }
+  .stepper button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+  .stepper b{
+    min-width:34px;text-align:center;font-size:20px;font-family:var(--serif);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* Кнопки */
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .actions.compact{margin-top:16px}
+  .btn{
+    border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:14px;
+    background:var(--accent);color:#fff;letter-spacing:.01em;
+    box-shadow:0 5px 14px rgba(169,77,38,.22);
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .btn:hover{background:#963f1e;transform:translateY(-2px);box-shadow:0 8px 18px rgba(169,77,38,.28)}
+  .btn:active{transform:translateY(0)}
+  .btn .arrow{margin-left:8px;font-size:17px;line-height:0;vertical-align:-1px}
+  .btn.ghost{
+    background:#fffdf8;border:1px solid var(--line);color:var(--ink);box-shadow:none;
+  }
+  .btn.ghost:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);box-shadow:none}
+  .btn.green{background:var(--green);box-shadow:0 5px 14px rgba(63,107,74,.24)}
+  .btn.green:hover{background:#31583c}
+
+  /* Итоги */
+  .result-head{margin-bottom:18px}
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .stat{
+    position:relative;background:linear-gradient(155deg,#fffdf8,#fff6e7);
+    border:1px solid var(--line);border-radius:16px;padding:17px 18px 15px;
+    box-shadow:0 4px 14px rgba(84,56,30,.05);
+  }
+  .stat::before{
+    content:"";position:absolute;top:15px;right:16px;width:8px;height:8px;border-radius:50%;
+    background:var(--honey);opacity:.7;
+  }
+  .stat:nth-child(2)::before{background:var(--green)}
+  .stat:nth-child(3)::before{background:var(--accent)}
+  .stat b{
+    display:block;font-family:var(--serif);font-size:27px;line-height:1.15;
+    letter-spacing:-.5px;font-variant-numeric:tabular-nums;
+  }
+  .stat span{
+    display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--muted);margin-top:6px;
+  }
+  .warn{
+    position:relative;background:#fff4e3;border:1px solid #efd2a8;
+    border-left:4px solid var(--honey);color:#714714;border-radius:12px;
+    padding:12px 16px 12px 44px;font-size:13.5px;margin-bottom:18px;
+  }
+  .warn::before{
+    content:"!";position:absolute;left:14px;top:12px;width:20px;height:20px;
+    border-radius:50%;background:var(--honey);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:12px;
+  }
+  .meals-card{margin-bottom:18px}
+
+  /* Дни и приёмы пищи */
+  .days{
+    display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  .day{
+    border:1px solid var(--line);background:#fffdf8;border-radius:12px;
+    padding:9px 16px;white-space:nowrap;font-size:13.5px;font-weight:700;
+    color:var(--muted);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+  }
+  .day:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+  .day.on{
+    background:var(--ink);border-color:var(--ink);color:#fff;
+    box-shadow:inset 0 -3px 0 var(--honey),0 4px 12px rgba(47,41,35,.18);
+  }
+  .meals{display:grid;gap:12px}
+  .meal{
+    position:relative;display:flex;gap:14px;align-items:center;
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    background:#fff;box-shadow:inset 4px 0 0 var(--meal,var(--accent));
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+    animation:rise .35s ease both;
+  }
+  .meal:nth-child(1){--meal:var(--honey);--meal-soft:var(--gold-soft)}
+  .meal:nth-child(2){--meal:var(--green);--meal-soft:var(--green-soft)}
+  .meal:nth-child(3){--meal:var(--accent);--meal-soft:var(--accent-soft)}
+  .meal:nth-child(4){--meal:var(--berry);--meal-soft:var(--berry-soft)}
+  .meal:nth-child(2){animation-delay:.04s}
+  .meal:nth-child(3){animation-delay:.08s}
+  .meal:nth-child(4){animation-delay:.12s}
+  .meal:hover{
+    transform:translateY(-2px);border-color:var(--meal);
+    box-shadow:inset 4px 0 0 var(--meal),0 8px 20px rgba(84,56,30,.1);
+  }
+  .emoji{
+    width:46px;height:46px;flex:none;border-radius:14px;background:var(--meal-soft,var(--accent-soft));
+    display:grid;place-items:center;font-size:26px;
+  }
+  .meal-main{flex:1;min-width:0}
+  .meal-name{font-weight:700;font-size:15.5px;line-height:1.3}
+  .meta{font-size:12px;color:var(--muted);margin-top:4px}
+  .price{
+    font-family:var(--serif);font-size:18px;font-weight:700;color:var(--meal,var(--accent));
+    white-space:nowrap;margin-right:6px;font-variant-numeric:tabular-nums;
+  }
+  .swap{
+    border:1px solid var(--line);background:#fffdf8;border-radius:10px;
+    padding:8px 11px;font-size:12.5px;color:var(--muted);flex:none;
+    transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+  }
+  .swap:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .swap:active{transform:scale(.97)}
+
+  /* Покупки и рецепты */
+  .sections{display:grid;gap:18px;margin-top:22px}
+  .section h3{
+    margin:0 0 5px;font-size:21px;display:flex;align-items:center;gap:11px;
+  }
+  .section-icon{
+    width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;
+    font-size:19px;background:var(--accent-soft);
+  }
+  .section:nth-child(2) .section-icon{background:var(--green-soft)}
+  .section p.note{margin:0 0 16px;color:var(--muted);font-size:13px}
+  .shop-group{
+    margin-bottom:14px;background:#fffdf8;border:1px solid var(--line);
+    border-radius:14px;padding:12px 15px;
+  }
+  .shop-group b{
+    display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--accent);margin-bottom:6px;
+  }
+  .shop-item{
+    display:flex;align-items:center;gap:11px;padding:8px 2px;
+    border-bottom:1px dashed var(--line);font-size:13.5px;
+    transition:background .15s ease;
+  }
+  .shop-item:last-child{border-bottom:0}
+  .shop-item:hover{background:var(--accent-soft)}
+  .shop-item:focus-within{background:var(--gold-soft)}
+  .shop-item label{flex:1;cursor:pointer}
+  .shop-item.done label{text-decoration:line-through;color:var(--muted)}
+  .shop-item input{
+    appearance:none;width:18px;height:18px;flex:none;margin:0;
+    border:2px solid var(--line);border-radius:5px;background:#fff;
+    position:relative;cursor:pointer;transition:background .15s ease,border-color .15s ease;
+  }
+  .shop-item input:hover{border-color:var(--green)}
+  .shop-item input:checked{background:var(--green);border-color:var(--green)}
+  .shop-item input:checked::after{
+    content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+    color:#fff;font-size:12px;font-weight:800;line-height:1;
+  }
+  .shop-item .cost{
+    color:var(--muted);white-space:nowrap;font-size:12.5px;
+    font-variant-numeric:tabular-nums;font-weight:600;
+  }
+  details.recipe{
+    border:1px solid var(--line);border-radius:14px;margin-bottom:10px;
+    background:#fffdf8;transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  details.recipe:hover{border-color:#cdbda4}
+  details.recipe[open]{border-color:var(--green);box-shadow:0 6px 18px rgba(84,56,30,.07)}
+  details.recipe summary{
+    list-style:none;cursor:pointer;font-family:var(--serif);font-weight:700;
+    font-size:15.5px;padding:13px 16px;display:flex;align-items:center;gap:10px;
+  }
+  details.recipe summary::-webkit-details-marker{display:none}
+  details.recipe summary::before{
+    content:"+";flex:none;width:24px;height:24px;border-radius:8px;
+    display:grid;place-items:center;background:var(--accent-soft);
+    color:var(--accent);font-family:system-ui,sans-serif;font-size:16px;font-weight:700;
+  }
+  details.recipe[open] summary::before{content:"−";background:var(--green-soft);color:var(--green)}
+  details.recipe[open] summary{border-bottom:1px solid var(--line);background:var(--green-soft);border-radius:14px 14px 0 0}
+  details.recipe ol{font-size:13.5px;color:#51483f;padding:14px 18px 14px 44px;margin:0}
+  details.recipe li{margin-bottom:7px}
+  details.recipe li::marker{color:var(--accent);font-weight:700}
+  .ing{
+    font-size:12.5px;color:#6d5b3a;margin:0;padding:11px 16px;
+    background:var(--gold-soft);border-bottom:1px solid var(--line);
+  }
+  .ing::before{content:"Ингредиенты: ";font-weight:700;color:var(--ink)}
+
+  footer{
+    margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:11.5px;text-align:center;line-height:1.6;
+  }
+  [hidden]{display:none!important}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  @media(max-width:700px){
+    .wrap{padding:14px 12px 40px}
+    header.top{padding:18px;border-radius:20px;gap:13px;margin-bottom:18px}
+    header.top::after{display:none}
+    .logo{width:46px;height:46px;border-radius:14px;font-size:23px}
+    h1{font-size:23px}
+    .tagline{font-size:12px}
+    .card{padding:20px;border-radius:16px}
+    .card::before{left:20px;right:20px}
+    h2{font-size:20px}
+    .row{gap:14px}
+    .field,.people-field{flex:1 1 100%}
+    .summary{gap:8px}
+    .stat{padding:14px}
+    .stat b{font-size:22px}
+    .stat span{font-size:9.5px}
+    .meal{gap:10px;padding:12px}
+    .emoji{width:40px;height:40px;font-size:23px;border-radius:12px}
+    .meal-name{font-size:14px}
+    .price{font-size:16px;margin-right:2px}
+    .swap{padding:7px 9px;font-size:12px}
+    .section h3{font-size:19px}
+    .shop-item{font-size:13px;gap:8px}
+    .btn{padding:11px 16px;min-height:44px}
+    .chip,.stepper button,.day,.swap{min-height:44px}
+    .stepper button{width:44px;height:44px}
+    .step small{font-size:10px}
+  }
+  @media(max-width:420px){
+    .summary{grid-template-columns:1fr 1fr}
+    .summary .stat:last-child{grid-column:1/-1}
+    .actions .btn{flex:1 1 auto}
+    .step small{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important;scroll-behavior:auto!important;
+    }
+  }
+  @media print{
+    body{background:#fff;font-size:11.5px;color:#000}
+    :root{--ink:#000;--muted:#444;--line:#bbb;--card:#fff}
+    header.top,.steps,.kicker,#quiz,.actions,.days,.swap,footer,.card::before{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .card{box-shadow:none;border:0;padding:0;border-radius:0}
+    .result-head{margin-bottom:10px}
+    .summary{gap:8px;margin-bottom:10px}
+    .stat{background:none;border:1px solid #bbb;box-shadow:none;padding:8px 10px}
+    .stat::before{display:none}
+    .stat b{font-size:17px}
+    .stat span{font-size:9px}
+    .warn{background:none;border:1px solid #999;border-left:3px solid #666;color:#000;padding:8px 10px}
+    .warn::before{display:none}
+    .meals{gap:5px}
+    .meal{box-shadow:none;border:1px solid #bbb;padding:7px 9px;animation:none;break-inside:avoid}
+    .meal:hover{transform:none;box-shadow:none}
+    .emoji{width:26px;height:26px;font-size:17px;background:none}
+    .price{color:#000;font-size:13px}
+    .sections{gap:12px;margin-top:12px}
+    .section{break-inside:avoid}
+    .shop-group{background:none;border:0;padding:0;margin-bottom:8px}
+    .shop-item{padding:4px 0}
+    .shop-item input{width:14px;height:14px;border-width:1px}
+    details.recipe{background:none;border:1px solid #bbb;break-inside:avoid}
+    details.recipe[open] summary{background:none;border-bottom:0}
+    details.recipe ol{font-size:11px;padding:8px 12px 8px 32px}
+    .ing{background:none;border-bottom:1px solid #bbb}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<noscript>
+  <div style="margin:16px;padding:16px;border-radius:12px;background:#fbe8e8;border:1px solid #d68a8a;color:#7a1f1f;text-align:center;font-size:14px">
+    Это приложение требует включённого JavaScript. Включи JS или открой страницу по обычной интернет-ссылке (не через локальный просмотрщик файлов).
+  </div>
+</noscript>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">🥗</div>
+    <div class="top-text">
+      <div class="eyebrow">Домашняя кухня · план на 7 дней</div>
+      <h1>Рацион на неделю</h1>
+      <div class="tagline">Экономное меню под твой магазин и бюджет · цены Липецкой области, 2026 · работает офлайн</div>
+    </div>
+  </header>
+
+  <main>
+  <!-- ШАГИ 1–3 -->
+  <section id="quiz" class="card" aria-label="Настройка рациона">
+    <div class="steps">
+      <div class="step"><span class="on"></span><small>Магазин</small></div>
+      <div class="step"><span></span><small>Исключения</small></div>
+      <div class="step"><span></span><small>Техника</small></div>
+    </div>
+
+    <div class="page" data-page="0">
+      <p class="kicker">Шаг 1 из 3</p>
+      <h2>Магазин и бюджет</h2>
+      <p class="hint">Базовые цены — средние по Липецкой области (Липецкстат/Росстат, 2026). Множитель сети — приблизительный. План на неделю включает 4 приёма пищи в день, включая десерт. Сумму задаёшь на всю семью.</p>
+      <div class="group">
+        <span class="label" id="stores-label">Магазин</span>
+        <div class="chips" id="stores" role="group" aria-labelledby="stores-label"></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="label" for="budget">Бюджет на неделю, ₽</label>
+          <input id="budget" type="number" min="500" step="100" value="2500" aria-describedby="budget-help">
+          <small class="help" id="budget-help">От 500 ₽, шагом 100 ₽ · сумма на всю семью</small>
+          <div class="chips chips-tight" id="presets" role="group" aria-label="Готовые суммы"></div>
+        </div>
+        <div class="field people-field">
+          <span class="label" id="people-label">Человек в семье</span>
+          <div class="stepper" role="group" aria-labelledby="people-label">
+            <button id="minus" type="button" aria-label="Меньше">−</button>
+            <b id="people" aria-live="polite">2</b>
+            <button id="plus" type="button" aria-label="Больше">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn" type="button" data-next>Дальше <span class="arrow" aria-hidden="true">→</span></button></div>
+    </div>
+
+    <div class="page" data-page="1" hidden>
+      <p class="kicker">Шаг 2 из 3</p>
+      <h2>Что исключить</h2>
+      <p class="hint">Аллергии и продукты, которые ты не ешь. Блюда с ними в план не попадут.</p>
+      <div class="group">
+        <span class="label" id="filters-label">Исключить продукты</span>
+        <div class="chips" id="filters" role="group" aria-labelledby="filters-label"></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-prev><span class="arrow" aria-hidden="true">←</span> Назад</button>
+        <button class="btn" type="button" data-next>Дальше <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <div class="page" data-page="2" hidden>
+      <p class="kicker">Шаг 3 из 3</p>
+      <h2>Техника на кухне</h2>
+      <p class="hint">Отметь, чем можешь готовить. Плита включена по умолчанию.</p>
+      <div class="group">
+        <span class="label" id="equip-label">Доступная техника</span>
+        <div class="chips" id="equip" role="group" aria-labelledby="equip-label"></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-prev><span class="arrow" aria-hidden="true">←</span> Назад</button>
+        <button class="btn green" type="button" id="build">Собрать рацион <span class="arrow" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section id="result" hidden aria-label="Готовый рацион">
+    <div class="result-head">
+      <p class="kicker">Твоя неделя</p>
+      <h2>План готов</h2>
+      <p class="hint">Четыре приёма пищи в день — от завтрака до десерта. Открывай дни, меняй блюда и собирай список покупок.</p>
+    </div>
+    <div class="summary">
+      <div class="stat"><b id="total">—</b><span>план на неделю</span></div>
+      <div class="stat"><b id="perday">—</b><span>в день на семью</span></div>
+      <div class="stat"><b id="budgetLeft">—</b><span>осталось от бюджета</span></div>
+    </div>
+    <div id="alert" aria-live="polite"></div>
+    <div class="card meals-card">
+      <div class="days" id="days" role="group" aria-label="Дни недели"></div>
+      <div class="meals" id="meals"></div>
+      <div class="actions compact">
+        <button class="btn ghost" type="button" id="reroll">Пересобрать</button>
+        <button class="btn ghost" type="button" id="edit">Изменить параметры</button>
+        <button class="btn ghost" type="button" onclick="window.print()">Печать</button>
+      </div>
+    </div>
+    <div class="sections">
+      <div class="section card">
+        <h3><span class="section-icon" aria-hidden="true">🛒</span> Список покупок</h3>
+        <p class="note">Отмечай по мере покупки — отметки сохраняются.</p>
+        <div id="shop"></div>
+      </div>
+      <div class="section card">
+        <h3><span class="section-icon" aria-hidden="true">📖</span> Рецепты</h3>
+        <p class="note">Порции рассчитаны на одного человека.</p>
+        <div id="recipes"></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>Цены: Липецкстат/Росстат, 2026 (specagro.ru, skokstoit.ru/lipetsk/produkty). Множители сетей и позиции без статистики — ориентир. База правится в начале index.html; план и отметки сохраняются в браузере.</footer>
+</div>
+
+<script>
+/* ============================================================
+   БАЗА ДАННЫХ — редактируй здесь.
+   Цены — средние потребительские цены по Липецкой области, 2026
+   (Липецкстат / Росстат: specagro.ru/news/202609/...,
+   skokstoit.ru/lipetsk/produkty, newslipetsk.ru 17.10.2026):
+   молоко 96 ₽/л, кефир 104, сметана 330 ₽/кг, творог 450, сыр 800,
+   масло сливочное 950 ₽/кг, подсолнечное 139 ₽/л, яйца 89 ₽/10 шт,
+   куры 231 ₽/кг, говядина 650, рыба мороженая 288 ₽/кг,
+   гречка 58 ₽/кг, рис 78, макароны 66, мука 49, сахар 67 ₽/кг,
+   картофель 54 ₽/кг, капуста 46, морковь 50, лук 53, свёкла 42,
+   помидоры 130, огурцы 120, яблоки 105, бананы 144 ₽/кг.
+   Позиции без официальной статистики (йогурт, овсянка, манка, лапша,
+   орехи, мёд, грибы, консервы, зелень, кабачок, ягоды, специи,
+   майонез, томатная паста, фарш, бедра) — ориентировочные цены.
+   m = множитель уровня цен сети (ориентир, не официальные данные);
+   ing = количество на одну порцию.
+   ============================================================ */
+var DATA = {
+  stores: [
+    {id:'magnit',name:'Магнит',m:1},{id:'pyaterochka',name:'Пятёрочка',m:1.02},
+    {id:'chizhik',name:'Чижик',m:.85},{id:'svetofor',name:'Светофор',m:.8},
+    {id:'dixy',name:'Дикси',m:1.05},{id:'perekrestok',name:'Перекрёсток',m:1.18},
+    {id:'lenta',name:'Лента',m:1.06},{id:'auchan',name:'Ашан',m:1.04},
+    {id:'metro',name:'Метро',m:.95},{id:'mayak',name:'Маяк',m:.92},
+    {id:'dobrocen',name:'Доброцен',m:.9},{id:'ermolino',name:'Ермолино',m:1.1}
+  ],
+  filters: [
+    {id:'gluten',name:'Глютен',tag:'gluten'},{id:'dairy',name:'Молочное',tag:'dairy'},
+    {id:'eggs',name:'Яйца',tag:'eggs'},{id:'nuts',name:'Орехи',tag:'nuts'},
+    {id:'chicken',name:'Курица',tag:'chicken'},{id:'fish',name:'Рыба',tag:'fish'},
+    {id:'beef',name:'Говядина',tag:'beef'},{id:'mushroom',name:'Грибы',tag:'mushroom'},
+    {id:'onion',name:'Лук',ing:'onion'},{id:'cabbage',name:'Капуста',ing:'cabbage'},
+    {id:'sour',name:'Сметана',ing:'sour'},{id:'mayo',name:'Майонез',ing:'mayo'},
+    {id:'peanut',name:'Арахис',tag:'peanut'},{id:'soy',name:'Соя',tag:'soy'},
+    {id:'sesame',name:'Кунжут',tag:'sesame'},{id:'seafood',name:'Морепродукты',tag:'seafood'},
+    {id:'celery',name:'Сельдерей',tag:'celery'},{id:'mustard',name:'Горчица',tag:'mustard'},
+    {id:'sulfites',name:'Сульфиты',tag:'sulfites'},{id:'legumes',name:'Бобовые',tag:'legumes'},
+    {id:'corn',name:'Кукуруза',tag:'corn'},{id:'honey',name:'Мёд',ing:'honey'},
+    {id:'berries',name:'Ягоды',ing:'berries'}
+  ],
+  equip: [
+    {id:'stove',name:'Плита'},{id:'oven',name:'Духовка'},
+    {id:'multi',name:'Мультиварка'},{id:'micro',name:'Микроволновка'},{id:'blender',name:'Блендер'}
+  ],
+  ingredients: {
+    egg:{n:'Яйца',u:'шт',p:9,c:'Прочее',t:['eggs']},
+    milk:{n:'Молоко',u:'л',p:96,c:'Молочное',t:['dairy']},
+    kefir:{n:'Кефир',u:'л',p:104,c:'Молочное',t:['dairy']},
+    yogurt:{n:'Йогурт',u:'шт',p:75,c:'Молочное',t:['dairy']},
+    cheese:{n:'Сыр',u:'кг',p:800,c:'Молочное',t:['dairy']},
+    cottage:{n:'Творог',u:'кг',p:450,c:'Молочное',t:['dairy']},
+    sour:{n:'Сметана',u:'кг',p:330,c:'Молочное',t:['dairy']},
+    butter:{n:'Масло сливочное',u:'кг',p:950,c:'Молочное',t:['dairy']},
+    oats:{n:'Овсяные хлопья',u:'кг',p:70,c:'Крупы',t:['gluten']},
+    buckwheat:{n:'Гречка',u:'кг',p:58,c:'Крупы',t:[]},
+    rice:{n:'Рис',u:'кг',p:78,c:'Крупы',t:[]},
+    pasta:{n:'Макароны',u:'кг',p:66,c:'Крупы',t:['gluten']},
+    flour:{n:'Мука',u:'кг',p:49,c:'Крупы',t:['gluten']},
+    semolina:{n:'Манка',u:'кг',p:70,c:'Крупы',t:['gluten']},
+    noodles:{n:'Лапша',u:'уп',p:55,c:'Крупы',t:['gluten']},
+    bread:{n:'Хлеб',u:'булка',p:48,c:'Крупы',t:['gluten']},
+    sugar:{n:'Сахар',u:'кг',p:67,c:'Прочее',t:[]},
+    honey:{n:'Мёд',u:'кг',p:380,c:'Прочее',t:[]},
+    nuts:{n:'Грецкие орехи',u:'кг',p:700,c:'Прочее',t:['nuts']},
+    oil:{n:'Масло растительное',u:'л',p:139,c:'Прочее',t:[]},
+    spice:{n:'Соль и специи',u:'уп',p:50,c:'Прочее',t:[]},
+    mayo:{n:'Майонез',u:'кг',p:250,c:'Прочее',t:[]},
+    paste:{n:'Томатная паста',u:'банка',p:60,c:'Прочее',t:[]},
+    potato:{n:'Картофель',u:'кг',p:54,c:'Овощи и фрукты',t:[]},
+    carrot:{n:'Морковь',u:'кг',p:50,c:'Овощи и фрукты',t:[]},
+    onion:{n:'Лук',u:'кг',p:53,c:'Овощи и фрукты',t:[]},
+    cabbage:{n:'Капуста',u:'кг',p:46,c:'Овощи и фрукты',t:[]},
+    beet:{n:'Свёкла',u:'кг',p:42,c:'Овощи и фрукты',t:[]},
+    tomato:{n:'Помидоры',u:'кг',p:130,c:'Овощи и фрукты',t:[]},
+    cucumber:{n:'Огурцы',u:'кг',p:120,c:'Овощи и фрукты',t:[]},
+    greens:{n:'Зелень',u:'пучок',p:60,c:'Овощи и фрукты',t:[]},
+    zucchini:{n:'Кабачок',u:'кг',p:90,c:'Овощи и фрукты',t:[]},
+    apple:{n:'Яблоки',u:'кг',p:105,c:'Овощи и фрукты',t:[]},
+    banana:{n:'Бананы',u:'шт',p:22,c:'Овощи и фрукты',t:[]},
+    berries:{n:'Ягоды',u:'кг',p:300,c:'Овощи и фрукты',t:[]},
+    peas:{n:'Горошек консервированный',u:'банка',p:90,c:'Овощи и фрукты',t:['legumes']},
+    beans:{n:'Фасоль консервированная',u:'банка',p:80,c:'Овощи и фрукты',t:['legumes']},
+    mushrooms:{n:'Грибы шампиньоны',u:'кг',p:250,c:'Овощи и фрукты',t:['mushroom']},
+    chicken:{n:'Куриная грудка',u:'кг',p:231,c:'Мясо и рыба',t:['chicken']},
+    thigh:{n:'Куриные бедра',u:'кг',p:210,c:'Мясо и рыба',t:['chicken']},
+    mince:{n:'Фарш куриный',u:'кг',p:280,c:'Мясо и рыба',t:['chicken']},
+    beef:{n:'Говядина',u:'кг',p:650,c:'Мясо и рыба',t:['beef']},
+    fish:{n:'Рыба (хек)',u:'кг',p:288,c:'Мясо и рыба',t:['fish']},
+    tuna:{n:'Тунец консервированный',u:'банка',p:110,c:'Мясо и рыба',t:['fish']},
+    jam:{n:'Варенье / джем',u:'банка',p:120,c:'Прочее',t:['sulfites']},
+    cookies:{n:'Печенье',u:'кг',p:250,c:'Крупы',t:['gluten','eggs','dairy']},
+    chocolate:{n:'Шоколад',u:'кг',p:700,c:'Прочее',t:['dairy','soy']},
+    driedFruit:{n:'Сухофрукты',u:'кг',p:350,c:'Овощи и фрукты',t:['sulfites']},
+    cocoa:{n:'Какао',u:'кг',p:600,c:'Прочее',t:[]},
+    starch:{n:'Крахмал',u:'кг',p:90,c:'Крупы',t:[]},
+    peanut:{n:'Арахис',u:'кг',p:450,c:'Прочее',t:['nuts','peanut']},
+    soySauce:{n:'Соевый соус',u:'бутылка',p:150,c:'Прочее',t:['soy','gluten']},
+    sesame:{n:'Кунжут',u:'кг',p:350,c:'Прочее',t:['sesame']},
+    shrimp:{n:'Креветки',u:'кг',p:700,c:'Мясо и рыба',t:['seafood']},
+    celery:{n:'Сельдерей',u:'кг',p:180,c:'Овощи и фрукты',t:['celery']},
+    mustard:{n:'Горчица',u:'банка',p:90,c:'Прочее',t:['mustard']},
+    corn:{n:'Кукуруза консервированная',u:'банка',p:100,c:'Овощи и фрукты',t:['corn']}
+  },
+  dishes: [
+    {id:'oats',n:'Овсяная каша с мёдом и орехами',e:'🥣',meals:['breakfast'],need:['stove'],cal:405,time:10,
+     ing:{oats:.1,milk:.25,honey:.02,nuts:.018},steps:['Залей хлопья горячим молоком и оставь на 5 минут.','Добавь мёд и измельчённые орехи.','Перемешай и подавай тёплой.']},
+    {id:'omlet-potato',n:'Омлет по-деревенски с картофелем',e:'🍳',meals:['breakfast'],need:['stove'],cal:403,time:20,
+     ing:{egg:2,potato:.18,milk:.05,oil:.008,greens:.08},steps:['Нарежь картофель кубиками и обжарь на масле до румяности.','Взбей яйца с молоком, залей картофель.','Накрой крышкой и готовь 6–8 минут, посыпь зеленью.']},
+    {id:'oladi',n:'Оладьи на кефире с бананом',e:'🥞',meals:['breakfast'],need:['stove'],cal:405,time:20,
+     ing:{flour:.1,kefir:.16,egg:1,banana:1,sugar:.015,oil:.01},steps:['Разомни банан, смешай с кефиром, яйцом и сахаром.','Всыпь муку, размешай до густоты сметаны.','Жарь оладьи на среднем огне по 2 минуты с каждой стороны.']},
+    {id:'draniki',n:'Драники со сметаной',e:'🥔',meals:['breakfast'],need:['stove'],cal:472,time:25,
+     ing:{potato:.25,flour:.03,egg:1,sour:.03,oil:.015},steps:['Натри картофель, отожми сок и смешай с яйцом и мукой.','Сформируй лепёшки и обжарь на масле до золотистого цвета.','Подавай со сметаной.']},
+    {id:'syrniki',n:'Сырники со сметаной',e:'🧀',meals:['breakfast'],need:['stove'],cal:420,time:20,
+     ing:{cottage:.16,egg:1,flour:.03,sugar:.015,sour:.03,oil:.008},steps:['Разотри творог с яйцом, сахаром и мукой.','Слепи небольшие шайбы и обжарь на масле.','Подавай со сметаной.']},
+    {id:'buck-milk',n:'Гречка с молоком',e:'🌾',meals:['breakfast'],need:['stove'],cal:380,time:15,
+     ing:{buckwheat:.09,milk:.25,butter:.01,sugar:.012},steps:['Промой крупу, залей водой 1:2 и отвари до готовности.','Добавь масло и сахар.','Залей тёплой кашу молоком.']},
+    {id:'yogurt-berry',n:'Йогурт с ягодами и орехами',e:'🍓',meals:['breakfast'],need:[],cal:310,time:5,
+     ing:{yogurt:2,berries:.12,nuts:.015,honey:.012},steps:['Выложи йогурт в миску.','Добавь ягоды, дроблёные орехи и мёд.']},
+    {id:'sandwich',n:'Бутерброды с яйцом и сыром',e:'🥪',meals:['breakfast'],need:['stove'],cal:390,time:12,
+     ing:{bread:1,egg:2,cheese:.04,greens:.06,oil:.005},steps:['Отвари яйца вкрутую и нарежь.','Нарежь сыр, выложи на хлеб с яйцом.','Добавь зелень и подсуши на сухой сковороде.']},
+    {id:'semolina-apple',n:'Манная каша с яблоком',e:'🍎',meals:['breakfast'],need:['stove'],cal:360,time:15,
+     ing:{semolina:.07,milk:.25,apple:.15,sugar:.015,butter:.008},steps:['Нарежь яблоко кубиками и припусти с водой 3 минуты.','Влей молоко, доведи до кипения и всыпь манку.','Вари 5 минут, добавь сахар и масло.']},
+    {id:'zapechanka',n:'Творожная запеканка',e:'🍮',meals:['breakfast'],need:['oven'],cal:430,time:40,
+     ing:{cottage:.18,egg:1,semolina:.03,sugar:.02,sour:.03},steps:['Смешай творог, яйцо, манку и сахар.','Выложи в форму, смажь сметаной.','Запекай при 180°C около 25 минут.']},
+    {id:'egg-tomato',n:'Яичница с помидорами',e:'🍅',meals:['breakfast'],need:['stove'],cal:340,time:12,
+     ing:{egg:2,tomato:.15,oil:.008,greens:.06},steps:['Нарежь помидоры и обжарь 3 минуты.','Вбей яйца, посоли и жарь до готовности.','Посыпь зеленью.']},
+    {id:'zucchini-oladi',n:'Кабачковые оладьи',e:'🥒',meals:['breakfast'],need:['stove'],cal:380,time:20,
+     ing:{zucchini:.2,egg:1,flour:.035,sour:.03,oil:.01},steps:['Натри кабачок, смешай с яйцом и мукой.','Жарь небольшие оладьи на масле.','Подавай со сметаной.']},
+
+    {id:'chicken-soup',n:'Куриный суп с лапшой',e:'🍜',meals:['lunch'],need:['stove'],cal:404,time:35,
+     ing:{chicken:.15,noodles:.5,carrot:.06,onion:.04,potato:.08,greens:.08,celery:.02},steps:['Отвари курицу 20 минут, вынь и нарежь.','Добавь в бульон картофель, морковь, лук и сельдерей.','Засыпь лапшу, верни мясо и вари 5 минут.','Посыпь зеленью.']},
+    {id:'plov',n:'Плов с курицей по-домашнему',e:'🍚',meals:['lunch'],need:['stove'],cal:540,time:40,
+     ing:{rice:.16,chicken:.18,carrot:.07,onion:.05,oil:.015,spice:.025},steps:['Обжарь лук и морковь, добавь курицу.','Всыпь рис, залей водой 1:2 и добавь специи.','Туши под крышкой 20 минут, дай настояться.']},
+    {id:'buck-chicken',n:'Гречка с курицей в сметане',e:'🍗',meals:['lunch'],need:['stove'],cal:542,time:30,
+     ing:{buckwheat:.12,chicken:.17,sour:.04,onion:.05,oil:.012},steps:['Отвари гречку до готовности.','Обжарь курицу с луком, добавь сметану и туши 10 минут.','Смешай с гречкой.']},
+    {id:'pure-kotlety',n:'Пюре с куриными котлетами',e:'🥔',meals:['lunch'],need:['stove'],cal:526,time:35,
+     ing:{potato:.28,mince:.16,egg:.5,milk:.05,butter:.01,flour:.015},steps:['Отвари картофель, разомни с молоком и маслом.','Смешай фарш с яйцом и мукой, слепи котлеты.','Обжарь котлеты 12 минут, подавай с пюре.']},
+    {id:'borshch',n:'Борщ с курицей',e:'🍲',meals:['lunch'],need:['stove'],cal:380,time:45,
+     ing:{beet:.12,cabbage:.12,potato:.1,carrot:.06,onion:.05,paste:.04,chicken:.12,sour:.03,celery:.02},steps:['Отвари курицу, подготовь бульон.','Натри свёклу и морковь, спассеруй с луком, сельдереем и пастой.','Добавь овощи в бульон и вари 20 минут.','Подавай со сметаной.']},
+    {id:'pasta-cheese',n:'Макароны с сыром',e:'🧀',meals:['lunch'],need:['stove'],cal:520,time:18,
+     ing:{pasta:.14,cheese:.05,milk:.08,butter:.01},steps:['Отвари макароны до состояния аль денте.','Нагрей молоко с маслом, добавь тёртый сыр.','Смешай соус с макаронами.']},
+    {id:'rice-veg',n:'Рис с курицей и овощами',e:'🍱',meals:['lunch'],need:['stove'],cal:490,time:30,
+     ing:{rice:.15,chicken:.15,carrot:.06,peas:.4,onion:.04,oil:.012},steps:['Отвари рис.','Обжарь курицу с луком и морковью, добавь горошек.','Смешай с рисом и прогрей.']},
+    {id:'bean-soup',n:'Суп с фасолью и картофелем',e:'🫘',meals:['lunch'],need:['stove'],cal:410,time:25,
+     ing:{beans:.6,potato:.12,carrot:.06,onion:.05,paste:.04,greens:.06},steps:['Обжарь лук и морковь с пастой.','Добавь картофель, залей водой и вари 15 минут.','Добавь фасоль, прогрей и посыпь зеленью.']},
+    {id:'kotlety-pasta',n:'Куриные котлеты с макаронами',e:'🍝',meals:['lunch'],need:['stove'],cal:560,time:30,
+     ing:{mince:.17,egg:.5,pasta:.13,onion:.04,oil:.012},steps:['Смешай фарш с яйцом и луком, слепи котлеты.','Обжарь на масле до румяности.','Отвари макароны и подавай вместе.']},
+    {id:'baked-potato',n:'Запечённая картошка с курицей',e:'🥔',meals:['lunch'],need:['oven'],cal:520,time:50,
+     ing:{potato:.3,thigh:.2,sour:.04,cheese:.04},steps:['Нарежь картофель кружочками, курицу — кусками.','Смешай со сметаной, выложи в форму, посыпь сыром.','Запекай при 190°C около 35 минут.']},
+    {id:'noodle-chicken',n:'Лапша с курицей и овощами',e:'🍜',meals:['lunch'],need:['stove'],cal:450,time:25,
+     ing:{noodles:.55,chicken:.15,carrot:.05,onion:.04,cabbage:.1,oil:.01,soySauce:.015},steps:['Отвари лапшу.','Обжарь курицу с овощами 10 минут, добавь соевый соус.','Смешай с лапшой и прогрей.']},
+    {id:'tuna-salad',n:'Салат с тунцом и яйцом',e:'🥗',meals:['lunch'],need:['stove'],cal:430,time:15,
+     ing:{tuna:.6,egg:2,potato:.15,mayo:.025,cucumber:.1,mustard:.015,corn:.3},steps:['Отвари яйца и картофель, нарежь кубиками.','Добавь тунец, огурец и кукурузу.','Заправь майонезом с горчицей и перемешай.']},
+
+    {id:'dinner-kotlety',n:'Котлеты с картофельным пюре',e:'🍗',meals:['dinner'],need:['stove'],cal:526,time:35,
+     ing:{mince:.16,potato:.26,egg:.5,milk:.05,oil:.01},steps:['Слепи котлеты из фарша с яйцом.','Обжарь 12 минут.','Отвари картофель, разомни с молоком и подавай.']},
+    {id:'omlet-veg',n:'Омлет с овощами',e:'🍳',meals:['dinner'],need:['stove'],cal:350,time:15,
+     ing:{egg:2,tomato:.12,zucchini:.12,cheese:.03,oil:.008},steps:['Обжарь нарезанные овощи 5 минут.','Залей взбитыми яйцами.','Посыпь сыром и накрой крышкой на 3 минуты.']},
+    {id:'syrniki-dinner',n:'Сырники со сметаной',e:'🧀',meals:['dinner'],need:['stove'],cal:420,time:20,
+     ing:{cottage:.16,egg:1,flour:.03,sour:.03,oil:.008},steps:['Смешай творог, яйцо и муку.','Обжарь шайбы на масле.','Подавай со сметаной.']},
+    {id:'fish-potato',n:'Рыба с картофелем',e:'🐟',meals:['dinner'],need:['stove'],cal:430,time:30,
+     ing:{fish:.2,potato:.25,oil:.015,greens:.06},steps:['Нарежь картофель и обжарь до полуготовности.','Выложи рыбу сверху, накрой крышкой и готовь 12 минут.','Посыпь зеленью.']},
+    {id:'pasta-chicken',n:'Паста с курицей и помидорами',e:'🍝',meals:['dinner'],need:['stove'],cal:510,time:25,
+     ing:{pasta:.14,chicken:.15,tomato:.15,cheese:.03,oil:.012},steps:['Отвари пасту.','Обжарь курицу, добавь помидоры и туши 8 минут.','Смешай с пастой, посыпь сыром.']},
+    {id:'ragu',n:'Овощное рагу',e:'🥕',meals:['dinner'],need:['stove'],cal:340,time:30,
+     ing:{potato:.16,carrot:.08,zucchini:.14,cabbage:.12,paste:.04,oil:.012},steps:['Нарежь овощи кубиками.','Обжарь морковь с пастой, добавь остальные овощи.','Туши под крышкой 20 минут.']},
+    {id:'zucchini-dinner',n:'Кабачковые оладьи со сметаной',e:'🥒',meals:['dinner'],need:['stove'],cal:380,time:20,
+     ing:{zucchini:.22,egg:1,flour:.035,sour:.03,oil:.01},steps:['Натри кабачок, смешай с яйцом и мукой.','Жарь оладьи на среднем огне.','Подавай со сметаной.']},
+    {id:'baked-eggs',n:'Яйца, запечённые с сыром',e:'🍳',meals:['dinner'],need:['oven'],cal:360,time:25,
+     ing:{egg:2,cheese:.04,milk:.05,tomato:.1},steps:['Выложи нарезанные помидоры в форму.','Вбей яйца, залей молоком и посыпь сыром.','Запекай при 180°C 12 минут.']},
+    {id:'cheese-toast',n:'Гренки с сыром',e:'🍞',meals:['dinner'],need:['oven'],cal:390,time:15,
+     ing:{bread:2,cheese:.06,egg:1,milk:.06},steps:['Взбей яйцо с молоком.','Окуни куски хлеба и выложи на противень.','Посыпь сыром и запекай 10 минут при 190°C.']},
+    {id:'multi-rice',n:'Курица с рисом',e:'🍚',meals:['dinner'],need:['multi'],cal:500,time:45,
+     ing:{thigh:.2,rice:.15,carrot:.06,onion:.05,oil:.01},steps:['Обжарь курицу и овощи в режиме «Жарка».','Добавь рис и воду 1:2.','Готовь в режиме «Плов» 30 минут.']},
+    {id:'chicken-salad',n:'Салат с курицей и овощами',e:'🥗',meals:['dinner'],need:['stove'],cal:400,time:20,
+     ing:{chicken:.15,cabbage:.14,cucumber:.12,carrot:.06,mayo:.025,mustard:.015,sesame:.005},steps:['Отвари курицу и нарежь соломкой.','Нашинкуй овощи.','Смешай, заправь майонезом с горчицей и посыпь кунжутом.']},
+    {id:'buck-mushroom',n:'Гречка с грибами',e:'🍄',meals:['dinner'],need:['stove'],cal:400,time:25,
+     ing:{buckwheat:.12,mushrooms:.16,onion:.05,sour:.03,oil:.012},steps:['Отвари гречку.','Обжарь грибы с луком, добавь сметану и туши 8 минут.','Смешай с гречкой.']},
+    {id:'shrimp-salad',n:'Салат с креветками',e:'🦐',meals:['dinner'],need:['stove'],cal:330,time:15,
+     ing:{shrimp:.15,cucumber:.12,cabbage:.1,egg:1,mustard:.015},steps:['Отвари креветки 3 минуты и очисти.','Нарежь овощи и яйцо.','Смешай и заправь горчицей.']},
+
+    {id:'apple-honey',n:'Яблоко с мёдом и орехами',e:'🍎',meals:['dessert'],need:[],cal:210,time:3,
+     ing:{apple:.2,honey:.015,nuts:.012},steps:['Нарежь яблоко дольками.','Полей мёдом и посыпь дроблёными орехами.']},
+    {id:'cottage-berry',n:'Творог с ягодами и мёдом',e:'🍓',meals:['dessert'],need:[],cal:250,time:5,
+     ing:{cottage:.15,berries:.1,honey:.012},steps:['Выложи творог в миску.','Добавь ягоды и мёд, перемешай.']},
+    {id:'banana-nuts',n:'Банан с орехами',e:'🍌',meals:['dessert'],need:[],cal:230,time:3,
+     ing:{banana:1,nuts:.015},steps:['Нарежь банан кружочками.','Посыпь измельчёнными орехами.']},
+    {id:'yogurt-sweet',n:'Йогурт с ягодами и сахаром',e:'🥛',meals:['dessert'],need:[],cal:180,time:3,
+     ing:{yogurt:2,berries:.1,sugar:.012},steps:['Смешай йогурт с ягодами.','Добавь сахар по вкусу.']},
+    {id:'baked-apple',n:'Печёное яблоко с корицей',e:'🍏',meals:['dessert'],need:['oven'],cal:190,time:25,
+     ing:{apple:.25,sugar:.015,spice:.01},steps:['Удали сердцевину яблока, посыпь сахаром и корицей.','Запекай 15–20 минут при 180°C.']},
+    {id:'bread-jam',n:'Бутерброд с вареньем',e:'🍞',meals:['dessert'],need:[],cal:240,time:3,
+     ing:{bread:1,jam:.03,butter:.01},steps:['Намажь хлеб маслом.','Сверху выложи варенье.']},
+    {id:'oat-cookies',n:'Овсяное печенье',e:'🍪',meals:['dessert'],need:['oven'],cal:320,time:25,
+     ing:{oats:.08,flour:.05,sugar:.03,butter:.02,egg:.5},steps:['Смешай хлопья, муку, сахар, масло и яйцо.','Сформируй печенье и выпекай 12 минут при 180°C.']},
+    {id:'kefir-cake',n:'Кекс на кефире',e:'🧁',meals:['dessert'],need:['oven'],cal:330,time:40,
+     ing:{flour:.08,kefir:.1,egg:.5,sugar:.025,oil:.01,cocoa:.01},steps:['Смешай все ингредиенты до однородного теста.','Вылей в форму и запекай 25 минут при 180°C.']},
+    {id:'kissel',n:'Ягодный кисель',e:'🫐',meals:['dessert'],need:['stove'],cal:170,time:15,
+     ing:{berries:.12,sugar:.02,starch:.012},steps:['Отожми сок из ягод, залей водой и доведи до кипения.','Влей разведённый крахмал, размешай и дай загустеть.']},
+    {id:'compote',n:'Компот из сухофруктов',e:'🥤',meals:['dessert'],need:['stove'],cal:150,time:20,
+     ing:{driedFruit:.06,sugar:.02},steps:['Зали сухофрукты водой и доведи до кипения.','Вари 10 минут, добавь сахар и дай настояться.']},
+    {id:'choc-yogurt',n:'Йогурт с шоколадом',e:'🍫',meals:['dessert'],need:[],cal:260,time:5,
+     ing:{yogurt:2,chocolate:.015},steps:['Натри шоколад.','Смешай с йогуртом и дай постоять 2 минуты.']},
+    {id:'nut-balls',n:'Орехово-кунжутные шарики',e:'🍯',meals:['dessert'],need:[],cal:300,time:10,
+     ing:{nuts:.03,sesame:.01,honey:.02,oats:.02},steps:['Измельчи орехи с хлопьями.','Смешай с мёдом и кунжутом, скатай шарики.']},
+    {id:'peanut-banana',n:'Банан с арахисом',e:'🥜',meals:['dessert'],need:[],cal:290,time:3,
+     ing:{banana:1,peanut:.02},steps:['Разрежь банан вдоль.','Намажь арахисовой пастой или посыпь дроблёным арахисом.']},
+    {id:'cottage-jam',n:'Творог с вареньем',e:'🍮',meals:['dessert'],need:[],cal:260,time:3,
+     ing:{cottage:.15,jam:.03},steps:['Выложи творог в тарелку.','Добавь варенье сверху.']}
+  ]
+};
+
+/* =========================== ЛОГИКА =========================== */
+var DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+var MEALS={breakfast:'Завтрак',lunch:'Обед',dinner:'Ужин',dessert:'Десерт'};
+var KEY='ration-v1';
+var $=function(s,r){if(r===undefined)r=document;return r.querySelector(s)};
+var $$=function(s,r){if(r===undefined)r=document;return Array.prototype.slice.call(r.querySelectorAll(s))};
+var money=function(v){return Math.round(v)+' ₽'};
+var dishById=function(id){return arrFind(DATA.dishes,function(d){return d.id===id})};
+
+// ES5-хелперы вместо методов ES6 (find/some/every/includes, деструктуризация, spread)
+function arrFind(arr,fn){for(var i=0;i<arr.length;i++){if(fn(arr[i]))return arr[i]}return undefined}
+function arrSome(arr,fn){for(var i=0;i<arr.length;i++){if(fn(arr[i]))return true}return false}
+function arrEvery(arr,fn){for(var i=0;i<arr.length;i++){if(!fn(arr[i]))return false}return true}
+function removeVal(arr,val){var r=[];for(var i=0;i<arr.length;i++){if(arr[i]!==val)r.push(arr[i])}return r}
+function copyObj(o){var r={};for(var k in o){if(Object.prototype.hasOwnProperty.call(o,k))r[k]=o[k]}return r}
+function applyObj(target,src){for(var k in src){if(Object.prototype.hasOwnProperty.call(src,k))target[k]=src[k]}}
+
+// Безопасное хранилище: если localStorage недоступен (например, при открытии
+// файла локально или в приватном режиме), не ломаем интерфейс.
+var storage={
+  get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+
+var S={store:'magnit',budget:2500,people:2,exclude:[],equip:['stove'],plan:null,day:0,seed:1,checked:{}};
+try{var saved=JSON.parse(storage.get(KEY)||'null');if(saved){S=copyObj(S);applyObj(S,saved)}}catch(e){}
+
+function storeMult(){var st=arrFind(DATA.stores,function(s){return s.id===S.store});if(!st)st=DATA.stores[0];return st.m}
+function unitPrice(id){return DATA.ingredients[id].p*storeMult()}
+function dishCost(d){var sum=0;for(var id in d.ing){if(Object.prototype.hasOwnProperty.call(d.ing,id))sum+=unitPrice(id)*d.ing[id]}return sum}
+function violations(d){
+  var count=0;
+  for(var i=0;i<DATA.filters.length;i++){
+    var f=DATA.filters[i];
+    if(S.exclude.indexOf(f.id)===-1)continue;
+    var bad=false;
+    if(f.tag){
+      var keys=Object.keys(d.ing);
+      for(var j=0;j<keys.length;j++){
+        var tags=DATA.ingredients[keys[j]].t||[];
+        if(tags.indexOf(f.tag)!==-1){bad=true;break}
+      }
+    }else{
+      if(Object.prototype.hasOwnProperty.call(d.ing,f.ing))bad=true;
+    }
+    if(bad)count++;
+  }
+  return count;
+}
+function blocked(d){return violations(d)>0}
+function allowed(d){
+  if(blocked(d))return false;
+  for(var i=0;i<d.need.length;i++){if(S.equip.indexOf(d.need[i])===-1)return false}
+  return true;
+}
+function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=(h*16777619)>>>0}return h/4294967295}
+function save(){storage.set(KEY,JSON.stringify(S))}
+
+function build(seed){
+  S.seed=seed;
+  var target=S.budget/(28*S.people); // 7 дней × 4 приёма пищи
+  var slots=[];
+  var use={};
+  var mealNames=Object.keys(MEALS);
+  for(var day=0;day<7;day++){
+    for(var m=0;m<mealNames.length;m++){
+      var meal=mealNames[m];
+      var cands=[];
+      for(var i=0;i<DATA.dishes.length;i++){
+        var dd=DATA.dishes[i];
+        if(dd.meals.indexOf(meal)!==-1&&allowed(dd))cands.push(dd);
+      }
+      var fallback=false;
+      if(!cands.length){
+        fallback=true;
+        var all=[];
+        for(var j=0;j<DATA.dishes.length;j++){
+          var dj=DATA.dishes[j];
+          if(dj.meals.indexOf(meal)!==-1)all.push(dj);
+        }
+        var min=Infinity;
+        for(var k=0;k<all.length;k++){var vk=violations(all[k]);if(vk<min)min=vk}
+        cands=[];
+        for(var l=0;l<all.length;l++){if(violations(all[l])===min)cands.push(all[l])}
+      }
+      var scored=[];
+      for(var n=0;n<cands.length;n++){
+        var dc=cands[n];
+        var cost=dishCost(dc);
+        var score=cost+(use[dc.id]||0)*target*2+hash(seed+day+meal+dc.id)*target*.45;
+        scored.push({d:dc,cost:cost,score:score});
+      }
+      scored.sort(function(a,b){return a.score-b.score});
+      var pick=scored[0].d;
+      use[pick.id]=(use[pick.id]||0)+1;
+      slots.push({day:day,meal:meal,id:pick.id,fallback:fallback});
+    }
+  }
+  // Уложимся в бюджет: меняем самые дорогие блюда на более дешёвые того же приёма пищи
+  var totalInBudget=function(){var a=0;for(var t=0;t<slots.length;t++)a+=dishCost(dishById(slots[t].id));return a*S.people};
+  var guard=0;
+  while(totalInBudget()>S.budget&&guard++<200){
+    var swapped=false;
+    var order=Array.prototype.slice.call(slots);
+    order.sort(function(a,b){return dishCost(dishById(b.id))-dishCost(dishById(a.id))});
+    for(var oi=0;oi<order.length;oi++){
+      var slot=order[oi];
+      var cur=dishCost(dishById(slot.id));
+      var alts=[];
+      for(var ai=0;ai<DATA.dishes.length;ai++){
+        var da=DATA.dishes[ai];
+        if(da.meals.indexOf(slot.meal)===-1)continue;
+        if(!allowed(da))continue;
+        if(da.id===slot.id)continue;
+        alts.push({d:da,c:dishCost(da)});
+      }
+      var cheap=[];
+      for(var bi=0;bi<alts.length;bi++){if(alts[bi].c<cur)cheap.push(alts[bi])}
+      cheap.sort(function(a,b){return a.c-b.c});
+      for(var ci=0;ci<cheap.length;ci++){
+        var a=cheap[ci];
+        var count=0;
+        for(var ck=0;ck<slots.length;ck++){if(slots[ck].id===a.d.id)count++}
+        if(count>=3)continue;
+        slot.id=a.d.id;swapped=true;break;
+      }
+      if(swapped)break;
+    }
+    if(!swapped)break;
+  }
+  S.plan=slots;S.day=0;save();render();
+}
+
+function totalCost(){var a=0;var p=S.plan||[];for(var i=0;i<p.length;i++)a+=dishCost(dishById(p[i].id));return a*S.people}
+
+function chips(host,items,isOn,toggle){
+  host.innerHTML='';
+  for(var i=0;i<items.length;i++){
+    (function(it){
+      var b=document.createElement('button');
+      b.className='chip'+(isOn(it.id)?' on':'');b.type='button';b.textContent=it.name;
+      b.setAttribute('aria-pressed',isOn(it.id)?'true':'false');
+      b.onclick=function(){toggle(it.id);chips(host,items,isOn,toggle);save()};
+      host.appendChild(b);
+    })(items[i]);
+  }
+}
+function renderQuiz(){
+  chips($('#stores'),DATA.stores,function(id){return S.store===id},function(id){S.store=id});
+  chips($('#filters'),DATA.filters,function(id){return S.exclude.indexOf(id)!==-1},function(id){S.exclude=S.exclude.indexOf(id)!==-1?removeVal(S.exclude,id):S.exclude.concat([id])});
+  chips($('#equip'),DATA.equip,function(id){return S.equip.indexOf(id)!==-1},function(id){S.equip=S.equip.indexOf(id)!==-1?removeVal(S.equip,id):S.equip.concat([id])});
+  $('#budget').value=S.budget;$('#people').textContent=S.people;
+}
+function goPage(n){
+  var pages=$$('.page');
+  for(var i=0;i<pages.length;i++)pages[i].hidden=(+pages[i].dataset.page!==n);
+  var spans=$$('.steps span');
+  for(var j=0;j<spans.length;j++)spans[j].classList.toggle('on',j<=n);
+}
+
+function render(){
+  var has=!!S.plan;
+  $('#quiz').hidden=has;$('#result').hidden=!has;
+  if(!has){renderQuiz();goPage(0);return}
+  var total=totalCost(),left=S.budget-total;
+  $('#total').textContent=money(total);
+  $('#perday').textContent=money(total/7);
+  $('#budgetLeft').textContent=(left>=0?'+':'−')+money(Math.abs(left));
+  $('#budgetLeft').style.color=left>=0?'var(--green)':'var(--accent)';
+  var alertText='';
+  for(var fi=0;fi<S.plan.length;fi++){if(S.plan[fi].fallback){alertText='<div class="warn">Под все ограничения не нашлось блюд — для некоторых приёмов пищи показаны варианты с наименьшим числом нарушений. Убери часть исключений, чтобы план был точным.</div>';break}}
+  if(left<0)alertText+='<div class="warn">Минимальный план дороже бюджета. Увеличь сумму или убери дорогие ограничения — дешевле уже не собрать.</div>';
+  $('#alert').innerHTML=alertText;
+  var daysHtml='';
+  for(var di=0;di<DAYS.length;di++){
+    daysHtml+='<button class="day'+(di===S.day?' on':'')+'" data-day="'+di+'">'+DAYS[di]+'</button>';
+  }
+  $('#days').innerHTML=daysHtml;
+  var dayBtns=$$('#days .day');
+  for(var db=0;db<dayBtns.length;db++){
+    (function(b){b.onclick=function(){S.day=+b.dataset.day;save();render()};})(dayBtns[db]);
+  }
+  var slots=[];
+  for(var mi=0;mi<S.plan.length;mi++){if(S.plan[mi].day===S.day)slots.push(S.plan[mi])}
+  var mealsHtml='';
+  for(var si=0;si<slots.length;si++){
+    (function(s){
+      var d=dishById(s.id);
+      mealsHtml+='<div class="meal"><div class="emoji">'+d.e+'</div><div class="meal-main"><div class="meal-name">'+d.n+'</div>'+
+        '<div class="meta">'+d.cal+' ккал · '+d.time+' мин · на '+S.people+' чел.</div></div>'+
+        '<div class="price">'+money(dishCost(d)*S.people)+'</div><button class="swap" data-swap="'+s.day+'-'+s.meal+'" title="Заменить блюдо">↻ Заменить</button></div>';
+    })(slots[si]);
+  }
+  $('#meals').innerHTML=mealsHtml;
+  var swapBtns=$$('#meals .swap');
+  for(var sb=0;sb<swapBtns.length;sb++){
+    (function(b){b.onclick=function(){swap(b.dataset.swap)};})(swapBtns[sb]);
+  }
+
+  var agg={};
+  for(var ai=0;ai<S.plan.length;ai++){
+    var ingMap=dishById(S.plan[ai].id).ing;
+    for(var idk in ingMap){
+      if(Object.prototype.hasOwnProperty.call(ingMap,idk)){
+        agg[idk]=(agg[idk]||0)+ingMap[idk]*S.people;
+      }
+    }
+  }
+  var groups={};
+  for(var gk in agg){
+    if(Object.prototype.hasOwnProperty.call(agg,gk)){
+      var ing=DATA.ingredients[gk];
+      if(!groups[ing.c])groups[ing.c]=[];
+      groups[ing.c].push({id:gk,ing:ing,q:agg[gk]});
+    }
+  }
+  var shopHtml='';
+  for(var cat in groups){
+    if(Object.prototype.hasOwnProperty.call(groups,cat)){
+      var items=groups[cat];
+      var rowsHtml='';
+      for(var ri=0;ri<items.length;ri++){
+        (function(it){
+          var amount;
+          if(it.ing.u==='кг'||it.ing.u==='л'){
+            if(it.q<1){amount=Math.round(it.q*1000)+' '+(it.ing.u==='кг'?'г':'мл')}
+            else{amount=(+it.q.toFixed(2))+' '+it.ing.u}
+          }else{
+            amount=(+it.q.toFixed(1))+' '+it.ing.u;
+          }
+          var key=it.id;
+          rowsHtml+='<div class="shop-item'+(S.checked[key]?' done':'')+'"><input type="checkbox" id="shop-'+key+'" data-shop="'+key+'" '+(S.checked[key]?'checked':'')+'>'+
+            '<label for="shop-'+key+'">'+it.ing.n+' — '+amount+'</label><span class="cost">'+money(unitPrice(key)*it.q)+'</span></div>';
+        })(items[ri]);
+      }
+      shopHtml+='<div class="shop-group"><b>'+cat+'</b>'+rowsHtml+'</div>';
+    }
+  }
+  $('#shop').innerHTML=shopHtml;
+  var shopInputs=$$('#shop input');
+  for(var qb=0;qb<shopInputs.length;qb++){
+    (function(i){i.onchange=function(){S.checked[i.dataset.shop]=i.checked;save();render()};})(shopInputs[qb]);
+  }
+
+  var seen={};var ids=[];
+  for(var ui=0;ui<S.plan.length;ui++){
+    var uid=S.plan[ui].id;
+    if(!seen[uid]){seen[uid]=true;ids.push(uid)}
+  }
+  var uniq=[];
+  for(var vi=0;vi<ids.length;vi++)uniq.push(dishById(ids[vi]));
+  var recHtml='';
+  for(var ci=0;ci<uniq.length;ci++){
+    (function(d){
+      var ingParts=[];
+      var ingMap=d.ing;
+      for(var rid in ingMap){
+        if(Object.prototype.hasOwnProperty.call(ingMap,rid)){
+          var u=DATA.ingredients[rid].u;
+          var amt;
+          if(u==='кг'||u==='л')amt=Math.round(ingMap[rid]*1000)+' г/мл';
+          else amt=ingMap[rid]+' '+u;
+          ingParts.push(DATA.ingredients[rid].n+' '+amt);
+        }
+      }
+      var stepsHtml='';
+      for(var sti=0;sti<d.steps.length;sti++)stepsHtml+='<li>'+d.steps[sti]+'</li>';
+      recHtml+='<details class="recipe"><summary>'+d.e+' '+d.n+'</summary><div class="ing">'+ingParts.join(', ')+'</div><ol>'+stepsHtml+'</ol></details>';
+    })(uniq[ci]);
+  }
+  $('#recipes').innerHTML=recHtml;
+}
+function swap(key){
+  var parts=key.split('-');
+  var day=parts[0],meal=parts[1];
+  var slot=null;
+  for(var i=0;i<S.plan.length;i++){if((+S.plan[i].day)===+day&&S.plan[i].meal===meal){slot=S.plan[i];break}}
+  if(!slot)return;
+  var cur=dishById(slot.id),c=dishCost(cur);
+  var cands=[];
+  for(var j=0;j<DATA.dishes.length;j++){
+    var d=DATA.dishes[j];
+    if(d.meals.indexOf(meal)===-1)continue;
+    if(!allowed(d))continue;
+    if(d.id===cur.id)continue;
+    var cnt=0;for(var k=0;k<S.plan.length;k++){if(S.plan[k].id===d.id)cnt++}
+    if(cnt>=3)continue;
+    cands.push({d:d,cost:dishCost(d)});
+  }
+  cands.sort(function(a,b){return Math.abs(a.cost-c)-Math.abs(b.cost-c)});
+  if(!cands.length)return;
+  var idx=Math.floor(Math.random()*Math.min(3,cands.length));
+  slot.id=cands[idx].d.id;
+  save();render();
+}
+
+/* События */
+$('#minus').onclick=function(){S.people=Math.max(1,S.people-1);save();renderQuiz()};
+$('#plus').onclick=function(){S.people=Math.min(12,S.people+1);save();renderQuiz()};
+$('#budget').onchange=function(){S.budget=Math.max(500,+$('#budget').value||500);save()};
+var presetsHtml='';
+var presetVals=[2000,2500,4000];
+for(var pv=0;pv<presetVals.length;pv++)presetsHtml+='<button class="chip small" data-preset="'+presetVals[pv]+'">'+presetVals[pv]+' ₽</button>';
+$('#presets').innerHTML=presetsHtml;
+var presetBtns=$$('#presets button');
+for(var pb=0;pb<presetBtns.length;pb++){
+  (function(b){b.onclick=function(){S.budget=+b.dataset.preset;$('#budget').value=S.budget;save()};})(presetBtns[pb]);
+}
+var nextBtns=$$('[data-next]');
+for(var nb=0;nb<nextBtns.length;nb++){
+  (function(b){b.onclick=function(){
+    var pages=$$('.page');var cur=-1;
+    for(var pp=0;pp<pages.length;pp++){if(!pages[pp].hidden){cur=pp;break}}
+    goPage(Math.min(2,cur+1));
+  };})(nextBtns[nb]);
+}
+var prevBtns=$$('[data-prev]');
+for(var p2=0;p2<prevBtns.length;p2++){
+  (function(b){b.onclick=function(){
+    var pages=$$('.page');var cur=-1;
+    for(var pp=0;pp<pages.length;pp++){if(!pages[pp].hidden){cur=pp;break}}
+    goPage(Math.max(0,cur-1));
+  };})(prevBtns[p2]);
+}
+$('#build').onclick=function(){build(Date.now()%100000)};
+$('#reroll').onclick=function(){build(Math.floor(Math.random()*100000))};
+$('#edit').onclick=function(){S.plan=null;save();render()};
+
+// Показываем ошибку прямо на странице вместо «мёртвого» интерфейса
+window.addEventListener('error',function(ev){
+  var d=document.getElementById('fatal');
+  if(!d){d=document.createElement('div');d.id='fatal';document.body.appendChild(d)}
+  d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 4px 18px rgba(0,0,0,.3)');
+  d.textContent='Ошибка приложения: '+(ev&&ev.message||'неизвестная')+'. Попробуй обновить страницу или открыть её по прямой ссылке.';
+});
+try{render()}catch(err){window.dispatchEvent(new Event('error'))}
+</script>
+</body>
+</html>
